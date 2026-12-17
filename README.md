@@ -12,25 +12,10 @@ This repository keeps old GitHub Pages URLs usable. It is a minimal redirect ent
 | Old paths such as `/projects/` or `/writing/` | Same path on [styayur.co.uk](https://styayur.co.uk) | Minimal `404.html` browser fallback preserves path/query/fragment |
 | [`/calligraphy-studio/`](https://styayur.github.io/calligraphy-studio/) | [Calligra demo](https://styayur.github.io/calligra/) | Compatibility page preserves query/hash while redirecting |
 
-Other projects' Pages deployments are independent of the root redirect. A GitHub repository rename does not itself preserve a project's Pages URL. Keep this repository available and unarchived while its Pages deployment serves these entries; do not delete it before a tested replacement exists.
+The destination host is fixed. GitHub Pages serves missing paths with HTTP 404 before the script redirects. Without JavaScript, the root and missing-path fallbacks link to the homepage and the Calligra page links to its demo. Dynamic path, query and fragment forwarding requires JavaScript. A forwarded path may still be missing on the destination site.
 
-The destination origin is fixed; URL parameters cannot select another host. Pages
-serves the old-path fallback with HTTP 404 before its script navigates to the new
-page. With JavaScript disabled, the static refresh/link goes to the main homepage;
-dynamic path/query/fragment preservation requires JavaScript. Unknown paths may
-still be missing on the canonical site. The existing Calligra compatibility page
-continues to take precedence for its project URL.
+## Maintenance
 
-## Maintenance and verification
+Keep this repository available until a replacement has been tested. Other projects deploy independently. Renaming a repository alone cannot preserve its Pages URLs. Verify HTTPS, the fallback links and query and fragment handling after route changes. Review and test any change to the destination allowlist.
 
-Edit only the relevant redirect entry and check the destination, fallback link, HTTPS and deployed behavior. Preserve the old URL and test query/fragment handling after deployment. Historical pre-change observations are evidence for their recorded date, not a substitute for a fresh check.
-
-The authoritative website entry is [styayur.co.uk](https://styayur.co.uk/). Historical renderer provenance and license notices remain in Git history. The [GitHub Profile](https://github.com/styayur) is the public account entry.
-
-## License and support
-
-Retain the existing [LICENSE](LICENSE) and historical notices. Use [Issues](https://github.com/styayur/styayur.github.io/issues) for reproducible broken redirects, including the complete non-sensitive URL. Report security-sensitive findings through [SECURITY.md](SECURITY.md), not a public issue. No new site features, portfolio dataset or framework belong in this compatibility repository.
-
-## Security
-
-Use [SECURITY.md](SECURITY.md) for private vulnerability reporting. Public issues are appropriate only for reproducible redirect failures that contain no private query values, credentials or personal data. The redirect allowlist must not be expanded without a reviewed replacement test.
+Report broken redirects in [Issues](https://github.com/styayur/styayur.github.io/issues) with a reproducible URL stripped of sensitive values. Use [SECURITY.md](SECURITY.md) for private reports. Preserve the [license](LICENSE) and historical renderer notices in Git history.
