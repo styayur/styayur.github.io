@@ -24,14 +24,9 @@ Small refactors, focused dependency replacements, tests and documentation improv
 
 ## Verification & Evidence
 
-Use observed commands only:
-
-```sh
-Use the exact commands in the workflows listed below; do not invent a generic test command.
-```
-
-Authoritative CI entrypoints:
+Run the Node.js 22 assertions from the compatibility workflow at the repository root. After deployment, verify anonymous HTTP responses and browser navigation with and without JavaScript.
 - `.github/workflows/compatibility.yml` — Compatibility entrypoint
+- `.github/workflows/native-automerge.yml` — Metadata-only eligibility check. Never check out PR code in this job.
 
 Platform-specific, real-device, signing, paid-provider and Windows-native tests must run on their appropriate runners. A Linux Codespace result is not evidence for those tests.
 

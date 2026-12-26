@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # originally v4, v4.4.0
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # originally v4, v4.4.0
         with:
           node-version: 22
@@ -27,11 +29,13 @@ jobs:
           assert.equal(fs.existsSync('.nojekyll'), true);
           for (const file of ['index.html', '404.html']) {
             const page = fs.readFileSync(file, 'utf8');
+            assert.match(page, /<noscript>.*url=https:\/\/styayur\.co\.uk\/".*<\/noscript>/);
+            assert.ok(page.includes('<a href="https://styayur.co.uk/">'));
             const source = page.match(/<script>([\s\S]*?)<\/script>/)?.[1];
             assert.ok(source);
-            for (const pathname of ['/', '/index.html', '/projects/', '/feed.xml', '/writing/', '/writing/architecture-of-memory/', '/writing/garden-log-001/', '//other.invalid/path']) {
+            for (const pathname of ['/', '/index.html', '/projects/', '/feed.xml', '/writing/', '/writing/architecture-of-memory/', '/writing/garden-log-001/', '//other.invalid/path', '/%2F%2Fother.invalid/%23%3F', '/%E4%B9%A6%E6%B3%95/a%20b%2Bc/']) {
               let destination;
-              const location = { pathname, search: '?governance-check=20261022', hash: '#evidence', replace: value => { destination = new URL(value); } };
+              const location = { pathname, search: '?next=https%3A%2F%2Fother.invalid&x=1&x=2', hash: '#part%20two', replace: value => { destination = new URL(value); } };
               vm.runInNewContext(source, { URL, window: { location } });
               assert.equal(destination.origin, 'https://styayur.co.uk');
               assert.equal(destination.pathname, pathname === '/index.html' ? '/' : pathname);
@@ -43,5 +47,8 @@ jobs:
           assert.ok(calligra.includes('content="0; url=https://styayur.github.io/calligra/"'));
           assert.ok(calligra.includes('rel="canonical" href="https://styayur.github.io/calligra/"'));
           assert.ok(calligra.includes('<a href="https://styayur.github.io/calligra/">'));
-          assert.ok(calligra.includes('window.location.search + window.location.hash'));
+          const location = { search: '?next=//other.invalid&x=%26', hash: '#ink%20demo', replace: value => { destination = value; } };
+          let destination;
+          vm.runInNewContext(calligra.match(/<script>([\s\S]*?)<\/script>/)[1], { window: { location } });
+          assert.equal(destination, 'https://styayur.github.io/calligra/' + location.search + location.hash);
           JS
