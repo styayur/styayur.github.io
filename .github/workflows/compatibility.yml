@@ -44,7 +44,8 @@ jobs:
             }
           }
           const calligra = fs.readFileSync('calligraphy-studio/index.html', 'utf8');
-          assert.ok(calligra.includes('content="0; url=https://styayur.github.io/calligra/"'));
+          assert.doesNotMatch(calligra, /http-equiv=["']?refresh/i);
+          assert.match(calligra, /<noscript>.*https:\/\/github\.com\/styayur\/calligra".*<\/noscript>/);
           assert.ok(calligra.includes('rel="canonical" href="https://styayur.github.io/calligra/"'));
           assert.ok(calligra.includes('<a href="https://styayur.github.io/calligra/">'));
           const location = { search: '?next=//other.invalid&x=%26', hash: '#ink%20demo', replace: value => { destination = value; } };
