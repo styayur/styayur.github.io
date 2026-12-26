@@ -12,7 +12,7 @@ This repository keeps old GitHub Pages URLs usable. It is a minimal redirect ent
 | Old paths such as `/projects/` or `/writing/` | Same path on [styayur.co.uk](https://styayur.co.uk) | Minimal `404.html` browser fallback preserves path/query/fragment |
 | [`/calligraphy-studio/`](https://styayur.github.io/calligraphy-studio/) | [Calligra demo](https://styayur.github.io/calligra/) | Compatibility page preserves query/hash while redirecting |
 
-The destination host is fixed. GitHub Pages serves missing paths with HTTP 404 before the script redirects. Without JavaScript, the root and missing-path fallbacks link to the homepage and the Calligra page links to its demo. Dynamic path, query and fragment forwarding requires JavaScript. A forwarded path may still be missing on the destination site.
+The destination host is fixed. GitHub Pages serves missing paths with HTTP 404 before the script redirects. Without JavaScript, the root and missing-path fallbacks link to the homepage and the Calligra page stays readable with links to documentation and the interactive demo. Dynamic path, query and fragment forwarding requires JavaScript. A forwarded path may still be missing on the destination site.
 
 ## Maintenance
 

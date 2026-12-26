@@ -12,7 +12,7 @@
 | `/projects/`、`/writing/` 等旧路径 | [styayur.co.uk](https://styayur.co.uk) 上的同一路径 | 最小 `404.html` 浏览器回退保留路径、query 和 fragment |
 | [`/calligraphy-studio/`](https://styayur.github.io/calligraphy-studio/) | [Calligra 演示](https://styayur.github.io/calligra/) | 兼容页面跳转时保留 query/hash |
 
-目标主机固定。旧路径由 GitHub Pages 先返回 HTTP 404，再由脚本跳转。禁用 JavaScript 时，根入口和旧路径回退页指向主站首页，Calligra 兼容页指向演示。动态保留路径、查询参数和片段需要 JavaScript。主站上不存在的路径仍可能返回 404。
+目标主机固定。旧路径由 GitHub Pages 先返回 HTTP 404，再由脚本跳转。禁用 JavaScript 时，根入口和旧路径回退页指向主站首页，Calligra 兼容页保留说明、文档和演示链接。动态保留路径、查询参数和片段需要 JavaScript。主站上不存在的路径仍可能返回 404。
 
 ## 维护
 
