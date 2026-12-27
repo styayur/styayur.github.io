@@ -33,7 +33,7 @@ jobs:
             assert.ok(page.includes('<a href="https://styayur.co.uk/">'));
             const source = page.match(/<script>([\s\S]*?)<\/script>/)?.[1];
             assert.ok(source);
-            for (const pathname of ['/', '/index.html', '/projects/', '/feed.xml', '/writing/', '/writing/architecture-of-memory/', '/writing/garden-log-001/', '//other.invalid/path', '/%2F%2Fother.invalid/%23%3F', '/%E4%B9%A6%E6%B3%95/a%20b%2Bc/']) {
+            for (const pathname of ['/', '/index.html', '/projects/', '/feed.xml', '/writing/', '/writing/example-path/', '/writing/example-path', '//other.invalid/path', '/%2F%2Fother.invalid/%23%3F', '/%E4%B9%A6%E6%B3%95/a%20b%2Bc/']) {
               let destination;
               const location = { pathname, search: '?next=https%3A%2F%2Fother.invalid&x=1&x=2', hash: '#part%20two', replace: value => { destination = new URL(value); } };
               vm.runInNewContext(source, { URL, window: { location } });

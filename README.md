@@ -14,6 +14,8 @@ This repository keeps old GitHub Pages URLs usable. It is a minimal redirect ent
 
 The destination host is fixed. GitHub Pages serves missing paths with HTTP 404 before the script redirects. Without JavaScript, the root and missing-path fallbacks link to the homepage and the Calligra page stays readable with links to documentation and the interactive demo. Dynamic path, query and fragment forwarding requires JavaScript. A forwarded path may still be missing on the destination site.
 
+Permanently withdrawn articles keep their missing-path status (404 or 410) on the main site. Verify forwarding with synthetic paths. No live article or replacement is required.
+
 ## Maintenance
 
 Keep this repository available until a replacement has been tested. Other projects deploy independently. Renaming a repository alone cannot preserve its Pages URLs. Verify HTTPS, the fallback links and query and fragment handling after route changes. Review and test any change to the destination allowlist.
