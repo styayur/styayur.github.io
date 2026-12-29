@@ -2,7 +2,7 @@
 
 [English](README.md) · [当前主站](https://styayur.co.uk)
 
-本仓库是保留旧 GitHub Pages URL 的最小重定向入口，不是独立维护的作品集，也不是生产主站源码。
+浏览项目和文章请前往 [styayur.co.uk](https://styayur.co.uk)。这里保留旧版 GitHub Pages 书签的跳转规则，原书法演示入口会转到 [Calligra](https://styayur.github.io/calligra/)。
 
 ## 路由
 

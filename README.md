@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Current website](https://styayur.co.uk)
 
-This repository keeps old GitHub Pages URLs usable. It is a minimal redirect entry, not an independently maintained portfolio or the production website source.
+For projects and writing, visit [styayur.co.uk](https://styayur.co.uk). This repository keeps older GitHub Pages bookmarks working and redirects the original calligraphy demo to [Calligra](https://styayur.github.io/calligra/).
 
 ## Routes
 
