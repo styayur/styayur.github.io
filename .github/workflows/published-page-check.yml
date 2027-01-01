@@ -1,0 +1,75 @@
+name: Published page check
+on:
+  push:
+    branches: [verify/portfolio-online-c5bf872d]
+permissions: {}
+jobs:
+  browser:
+    if: github.repository_id == '1362258046' && github.actor_id == '324560549' && github.event.created
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - run: |
+          pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python - <<'PYCODE'
+          from playwright.sync_api import sync_playwright,expect
+          import hashlib
+          base='https://styayur.github.io/'
+          with sync_playwright() as pw:
+           b=pw.chromium.launch()
+           for js in (True,False):
+            for start,end in [('index.html','https://styayur.co.uk/'),('projects/','https://styayur.co.uk/projects/'),('calligraphy-studio/',base+'calligra/')]:
+             p=b.new_page(java_script_enabled=js)
+             q='?probe=1#test'
+             if js:
+              with p.expect_request(lambda request: request.is_navigation_request() and request.url.split('#')[0]==end+'?probe=1'):
+               p.goto(base+start+q,wait_until='commit')
+              p.wait_for_url(lambda u: u==end+q,wait_until='commit')
+             elif start=='calligraphy-studio/':
+              p.goto(base+start)
+              a=p.get_by_role('link',name='Open the calligraphy workbench')
+              expect(a).to_have_attribute('href',end)
+              a.press('Enter')
+              p.wait_for_url(end,wait_until='commit')
+             else:
+              p.goto(base+start,wait_until='commit')
+              p.wait_for_url('https://styayur.co.uk/',wait_until='commit')
+             print('legacy navigation',start,js,'PASS',flush=True)
+             p.close()
+           for width in (375,1280):
+            p=b.new_page(viewport=dict(width=width,height=840))
+            r=p.goto(base+'LGXT-Assistant/')
+            assert r.ok and hashlib.sha256(r.body()).hexdigest()=='60eaac06f613a2ef8c3917f9b6ed7341d1132e5b667e28e4cb90e76ea189a709'
+            expect(p.get_by_role('link',name='下载 3.6.0 Beta')).to_have_attribute('href','https://github.com/styayur/LGXT-Assistant/releases/tag/v3.6.0-android')
+            expect(p.locator('a[href*="/download/v3.2.1/"]').first).to_be_visible()
+            for frag in ('android','license'):
+             p.locator('a[href="#'+frag+'"]').first.press('Enter')
+             p.wait_for_url('**/#'+frag)
+             expect(p.locator('#'+frag)).to_be_in_viewport()
+            expect(p.locator('#android')).to_contain_text('请勿打开旧版 APK 输入凭据')
+            assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+            print('LGXT',width,'PASS',flush=True)
+            p.close()
+            p=b.new_page(viewport=dict(width=width,height=840),locale='en-US')
+            root=base+'fitimart/'
+            r=p.goto(root)
+            m=p.request.get(root+'source-info.json').json()
+            assert m['commit']=='eb34cef07fb977ad5c76f0176394e35dabb92a56' and m['indexSha256']==hashlib.sha256(r.body()).hexdigest()
+            p.goto(root+'search/')
+            q=p.locator('input[aria-label="Search"]').last
+            q.fill('zzzeromatches742')
+            q.press('Enter')
+            expect(p.get_by_text('Nothing exactly matches',exact=False)).to_be_visible()
+            q.fill('memory')
+            q.press('Enter')
+            expect(p.get_by_text('Nothing exactly matches',exact=False)).to_have_count(0)
+            assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+            p.goto(root+'cart/')
+            expect(p.locator('.empty-state').first).to_be_visible()
+            assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+            print('fitimart',width,'PASS',flush=True)
+            p.close()
+           b.close()
+
+          PYCODE
