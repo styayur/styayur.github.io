@@ -12,7 +12,9 @@ For projects and writing, visit [styayur.co.uk](https://styayur.co.uk). This rep
 | Old paths such as `/projects/` or `/writing/` | Same path on [styayur.co.uk](https://styayur.co.uk) | Minimal `404.html` browser fallback preserves path/query/fragment |
 | [`/calligraphy-studio/`](https://styayur.github.io/calligraphy-studio/) | [Calligra demo](https://styayur.github.io/calligra/) | Compatibility page preserves query/hash while redirecting |
 
-The destination host is fixed. GitHub Pages serves missing paths with HTTP 404 before the script redirects. Without JavaScript, the root and missing-path fallbacks link to the homepage and the Calligra page stays readable with links to documentation and the interactive demo. Dynamic path, query and fragment forwarding requires JavaScript. A forwarded path may still be missing on the destination site.
+The destination host is fixed. GitHub Pages serves missing paths with HTTP 404 before the script redirects. The destination site may also return 404 if the path is missing there.
+
+With JavaScript disabled, the root and missing-path pages use a meta refresh to open the homepage. The original path, query and fragment are lost. If the browser blocks automatic redirects, follow the homepage link. The Calligra compatibility page stays open and offers links to the documentation and demo.
 
 Permanently withdrawn articles keep their missing-path status (404 or 410) on the main site. Verify forwarding with synthetic paths. No live article or replacement is required.
 

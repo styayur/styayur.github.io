@@ -8,11 +8,13 @@
 
 | 入口 | 目标 | 机制 |
 | --- | --- | --- |
-| [根目录](https://styayur.github.io/)及 `/index.html` | [styayur.co.uk](https://styayur.co.uk) | JavaScript 保留 query/fragment；`/index.html` 归一为 `/` |
-| `/projects/`、`/writing/` 等旧路径 | [styayur.co.uk](https://styayur.co.uk) 上的同一路径 | 最小 `404.html` 浏览器回退保留路径、query 和 fragment |
-| [`/calligraphy-studio/`](https://styayur.github.io/calligraphy-studio/) | [Calligra 演示](https://styayur.github.io/calligra/) | 兼容页面跳转时保留 query/hash |
+| [根目录](https://styayur.github.io/)及 `/index.html` | [styayur.co.uk](https://styayur.co.uk) | JavaScript 保留查询参数和片段，`/index.html` 归一为 `/` |
+| `/projects/`、`/writing/` 等旧路径 | [styayur.co.uk](https://styayur.co.uk) 上的同一路径 | `404.html` 中的脚本保留路径、查询参数和片段 |
+| [`/calligraphy-studio/`](https://styayur.github.io/calligraphy-studio/) | [Calligra 演示](https://styayur.github.io/calligra/) | 兼容页面跳转时保留查询参数和片段 |
 
-目标主机固定。旧路径由 GitHub Pages 先返回 HTTP 404，再由脚本跳转。禁用 JavaScript 时，根入口和旧路径回退页指向主站首页，Calligra 兼容页保留说明、文档和演示链接。动态保留路径、查询参数和片段需要 JavaScript。主站上不存在的路径仍可能返回 404。
+跳转目标的域名固定。访问旧路径时，GitHub Pages 先返回 HTTP 404，随后脚本将浏览器转到主站。主站上不存在的路径仍可能返回 404。
+
+禁用 JavaScript 后，根入口和旧路径回退页会通过 `meta refresh` 自动转到主站首页，原路径、查询参数和片段都会丢失。如果浏览器拦截自动跳转，请点击页面上的首页链接。Calligra 兼容页则会停留在原处，方便你打开文档或演示。
 
 永久撤稿文章在主站保留 404 或 410。转发测试使用示例路径，无需恢复原文或提供替代页面。
 
